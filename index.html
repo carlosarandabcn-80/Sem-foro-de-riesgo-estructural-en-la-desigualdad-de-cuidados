@@ -72,7 +72,9 @@ form.addEventListener('input',update);form.addEventListener('change',update);$('
 });
 if(typeof IntersectionObserver==='function'){
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible')}),{threshold:.12});$$('.reveal').forEach(i=>observer.observe(i));
-}else{$('.reveal').forEach(i=>i.classList.add('visible'))}
+ } else {
+  $$('.reveal').forEach(i=>i.classList.add('visible'));
+}
 loadA11y();update();
 </script>
 </body>
