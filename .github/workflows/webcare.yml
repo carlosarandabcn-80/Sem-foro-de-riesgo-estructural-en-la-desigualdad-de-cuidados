@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - name: Verificar la rama sin desplegar
@@ -20,11 +20,11 @@ jobs:
           mkdir -p tests
           cat > tests/webcare.spec.mjs <<'TEST'
           import {test,expect} from '@playwright/test';
-          for(const width of [390,1280])test('Escenarios y preferencias '+width,async({page})=>{
+          for(const fallback of [true,false])for(const width of [390,1280])test('Escenarios y preferencias '+width+' alternativa '+fallback,async({page})=>{
             const errors=[];
             page.on('pageerror',e=>errors.push(e.message));
             await page.setViewportSize({width,height:844});
-            await page.addInitScript(()=>{localStorage.setItem('semaforoA11y','null');delete window.IntersectionObserver});
+            if(fallback)await page.addInitScript(()=>{localStorage.setItem('semaforoA11y','null');delete window.IntersectionObserver});
             await page.goto('/');
             await page.locator('#critical-btn').click();
             await expect(page.locator('#risk-label')).toHaveText('Riesgo alto');
